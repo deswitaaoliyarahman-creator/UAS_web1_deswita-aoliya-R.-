@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Perpustakaan</title>
+  <style>
+    /* Reset & Umum */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: rgba(44,62,80,0.9);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header img { height: 50px; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover { color: #f39c12; }
+
+    /* Konten utama */
+    main {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+    main.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tampilan berbeda tiap halaman */
+    #login { background: rgba(236,240,241,0.8); }
+    #beranda { background: rgba(249,249,249,0.8); }
+    #transaksi { background: rgba(234,250,241,0.8); }
+    #profil { background: rgba(254,246,228,0.8); }
+
+    /* Form */
+    form input, form button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form button {
+      background: #2c3e50;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    form button:hover { background: #f39c12; }
+
+    /* Tabel */
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: white;
+    }
+    table, th, td { border: 1px solid #333; }
+    th, td { padding: 10px; text-align: center; }
+
+    /* Footer */
+    footer {
+      background: rgba(44,62,80,0.9);
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 10px; }
+      nav ul { flex-direction: column; }
+      table { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="logo perpustakaan.jpeg" alt="Logo Perpustakaan">
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showPage('beranda')">Beranda</a></li>
+        <li><a href="#" onclick="showPage('transaksi')">Transaksi</a></li>
+        <li><a href="#" onclick="showPage('profil')">Profil</a></li>
+        <li><a href="#" onclick="showPage('login')">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Halaman Login -->
+  <main id="login" class="active">
+    <h2>🔑 Login</h2>
+    <form onsubmit="doLogin(event)">
+      <input type="text" id="username" placeholder="Username" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <button type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <!-- Halaman Beranda -->
+  <main id="beranda">
+    <div class="beranda-container">
+      <h2>📚 Selamat Datang di Perpustakaan</h2>
+      <p class="intro">
+        Aplikasi Perpustakaan ini membantu Anda mencatat peminjaman dan pengembalian buku dengan mudah.
+        Semua fitur dirancang sederhana, responsif, dan nyaman digunakan.
+      </p>
+      <div class="steps">
+        <h3>Langkah Menggunakan Aplikasi:</h3>
+              <li>🔑 Login ke aplikasi terlebih dahulu</li>
+          <li>📖 Pilih menu <b>Transaksi</b> untuk meminjam atau menyimpan data</li>
+          <li>📋 Lihat daftar transaksi yang sudah tercatat</li>
+          <li>ℹ️ Cek menu <b>Profil</b> untuk informasi aplikasi lebih lanjut</li>
+      </div>
+    </div>
+  </main>
+
+  <!-- Halaman Transaksi -->
+  <main id="transaksi">
+    <h2>📝 Form Transaksi</h2>
+    <form id="formTransaksi">
+      <input type="text" id="nama" placeholder="Nama Transaksi"><br>
+      <input type="number" id="jumlah" placeholder="Jumlah"><br>
+      <input type="text" id="kategori" placeholder="Kategori"><br>
+      <button type="submit">Simpan</button>
+    </form>
+
+    <h3>📋 Daftar Transaksi</h3>
+    <table id="tabelTransaksi">
+      <tr>
+        <th>Nama Transaksi</th>
+        <th>Jumlah</th>
+        <th>Kategori</th>
+      </tr>
+    </table>
+  </main>
+
+  <!-- Halaman Profil -->
+  <main id="profil">
+    <h2>ℹ️ Tentang Aplikasi</h2>
+    <p>
+      Aplikasi ini dibuat untuk mempermudah pencatatan peminjaman dan pengembalian buku dengan tampilan sederhana,
+      responsif, dan animasi transisi yang menarik.
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Aplikasi Perpustakaan</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    let pages = ["login", "beranda", "transaksi", "profil"];
+    let currentIndex = 0;
+
+    function showPage(pageId) {
+      document.querySelectorAll("main").forEach(m => m.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      currentIndex = pages.indexOf(pageId);
+    }
+
+    function doLogin(event) {
+      event.preventDefault();
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      if(user && pass) {
+        alert("Login berhasil!");
+        showPage("beranda");
+      } else {
+        alert("Isi username dan password!");
+      }
+    }
+
+    document.getElementById("formTransaksi").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let nama = document.getElementById("nama").value.trim();
+      let jumlah = document.getElementById("jumlah").value.trim();
+      let kategori = document.getElementById("kategori").value.trim();
+
+      if(nama === "" || jumlah === "" || kategori === "") {
+        alert("Semua input harus diisi!");
+      } else {
+        let tabel = document.getElementById("tabelTransaksi");
+        let baris = tabel.insertRow();
+        baris.insertCell(0).innerHTML = nama;
+        baris.insertCell(1).innerHTML = jumlah;
+        baris.insertCell(2).innerHTML = kategori;
+        alert("Transaksi berhasil disimpan!");
+        document.getElementById("formTransaksi").reset();
+      }
+    });
+
+      </script>
+
+</body>
+</html>
